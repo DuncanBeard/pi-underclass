@@ -5,8 +5,10 @@ A [Pi](https://pi.dev) provider for a running [underclass](https://github.com/gh
 ## Install
 
 ```sh
-pi install git:github.com/DuncanBeard/pi-underclass
+pi install npm:@duncanbeard/pi-underclass
 ```
+
+Or straight from GitHub: `pi install git:github.com/DuncanBeard/pi-underclass`.
 
 Then, in Pi:
 
