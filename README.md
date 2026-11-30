@@ -29,3 +29,30 @@ Instead of logging in, you can set `UNDERCLASS_PROXY_KEY` and optionally `UNDERC
 
 - underclass lists its default Codex catalog even with no Codex account in the pool; picking one of those models then fails with "no accounts".
 - Costs show as zero: usage is billed to the pooled subscriptions.
+
+## Releasing
+
+The package is published to the public npm registry as `@duncanbeard/pi-underclass`. `publishConfig` in `package.json` pins the registry and public access, so these commands work even when your npm config points at a private feed.
+
+1. Bump `version` in `package.json` and add a matching `## [x.y.z]` entry to `CHANGELOG.md`. Pi shows new changelog entries to users after they update.
+2. Check what will be published (only `extensions/`, `README.md`, `CHANGELOG.md`, and `LICENSE`):
+
+   ```sh
+   npm pack --dry-run
+   ```
+
+3. Log in once per machine, then publish:
+
+   ```sh
+   npm login --registry https://registry.npmjs.org/
+   npm publish
+   ```
+
+4. Tag and push the release so the git source matches:
+
+   ```sh
+   git tag vX.Y.Z
+   git push origin main --tags
+   ```
+
+Users pick up the release with `pi update --extensions`.
