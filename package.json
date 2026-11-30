@@ -1,0 +1,18 @@
+{
+  "name": "pi-underclass",
+  "version": "0.1.0",
+  "description": "Pi provider for an underclass proxy: /login underclass, live model catalog, thinking levels",
+  "keywords": ["pi-package", "underclass", "copilot", "codex"],
+  "license": "MIT",
+  "author": "Duncan Beard",
+  "repository": { "type": "git", "url": "git+https://github.com/DuncanBeard/pi-underclass.git" },
+  "type": "module",
+  "files": ["extensions", "README.md", "CHANGELOG.md", "LICENSE"],
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "pi": {
+    "extensions": ["./extensions/underclass.ts"]
+  }
+}

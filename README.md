@@ -1,0 +1,29 @@
+# pi-underclass
+
+A [Pi](https://pi.dev) provider for a running [underclass](https://github.com/ghuntley/underclass) proxy, which pools ChatGPT/Codex and GitHub Copilot subscriptions behind one OpenAI-compatible endpoint.
+
+## Install
+
+```sh
+pi install git:github.com/DuncanBeard/pi-underclass
+```
+
+Then, in Pi:
+
+1. `/login underclass`. Press Enter for `http://127.0.0.1:8080` (or type your server's URL), then paste the proxy key (`UNDERCLASS_PROXY_KEY`). The key is checked against the server before it is saved.
+2. `/model` and pick an `underclass/...` model.
+
+Instead of logging in, you can set `UNDERCLASS_PROXY_KEY` and optionally `UNDERCLASS_URL` in the environment that starts Pi.
+
+## What it does
+
+- **Live model list** from underclass's `/v1/models`, refreshed at each session start. Claude Code models are skipped: underclass serves them only to the official Claude Code client.
+- **Per-model settings** (API, reasoning, image input, thinking levels) come from Pi's own GitHub Copilot or ChatGPT Codex entry for the same model ID, falling back to the base model for serving variants such as `gpt-5.6-sol-fast`. Context and output limits come from underclass.
+- **Responses API** for Codex and Copilot GPT models; **Chat Completions** for Copilot's Claude and older GPT models.
+- **Thinking levels** for Copilot's Claude models map to Copilot's `reasoning_effort` (`low`…`max`). Thinking off sends no effort. Models Copilot rejects an effort for, such as `claude-haiku-4.5`, have thinking disabled. Copilot does not return Claude's reasoning text, so no thinking block is shown.
+- **Session stickiness:** every request carries Pi's session ID as `prompt_cache_key`, which underclass uses to keep a session on one subscription.
+
+## Limitations
+
+- underclass lists its default Codex catalog even with no Codex account in the pool; picking one of those models then fails with "no accounts".
+- Costs show as zero: usage is billed to the pooled subscriptions.
