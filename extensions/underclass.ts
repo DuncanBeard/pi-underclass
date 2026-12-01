@@ -157,14 +157,22 @@ export function toModel(entry: CatalogEntry, url: string): Model<Api> {
 }
 
 export default function (pi: ExtensionAPI) {
-	// Pi 1.5 refreshes dynamic catalogs only in interactive mode, and its startup refresh can run
-	// before the registry is captured, so refresh once per session in the background.
-	pi.on("session_start", (_event, ctx) => {
+	// Pi refreshes dynamic catalogs itself only in interactive mode, so refresh once per session.
+	pi.on("session_start", async (_event, ctx) => {
 		registry = ctx.modelRegistry;
 		if (process.env.PI_OFFLINE) return;
-		void ctx.modelRegistry
+		const refreshed = ctx.modelRegistry
 			.refresh({ providers: [PROVIDER_ID], signal: AbortSignal.timeout(10_000) })
 			.catch(() => undefined);
+		// Pi selects the session model from disk; refreshing the registry doesn't replace it.
+		const stored = ctx.model;
+		if (stored?.provider !== PROVIDER_ID) return;
+		await refreshed;
+		const current = ctx.modelRegistry.find(PROVIDER_ID, stored.id);
+		if (!current || ctx.model !== stored || JSON.stringify(current) === JSON.stringify(stored)) return;
+		// setModel reapplies Pi's default thinking level, so preserve the session's level.
+		const thinkingLevel = pi.getThinkingLevel();
+		if (await pi.setModel(current)) pi.setThinkingLevel(thinkingLevel);
 	});
 	pi.registerProvider(
 		createProvider({

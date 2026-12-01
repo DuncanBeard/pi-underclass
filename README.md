@@ -19,7 +19,7 @@ Instead of logging in, you can set `UNDERCLASS_PROXY_KEY` and optionally `UNDERC
 
 ## What it does
 
-- **Live model list** from underclass's `/v1/models`, refreshed at each session start. Claude Code models are skipped: underclass serves them only to the official Claude Code client.
+- **Live model list** from underclass's `/v1/models`, refreshed at session start unless Pi is offline. If the session starts with an underclass model, Pi waits for the refresh so the first prompt can use the updated model definition. Claude Code models are skipped: underclass serves them only to the official Claude Code client.
 - **Per-model settings** (API, reasoning, image input, thinking levels) come from Pi's own GitHub Copilot or ChatGPT Codex entry for the same model ID, falling back to the base model for serving variants such as `gpt-5.6-sol-fast`. Context and output limits come from underclass.
 - **Responses API** for Codex, Copilot GPT models, and Copilot's `auto`; **Chat Completions** for Copilot's Claude and older GPT models. Copilot's `auto` offers thinking levels from `low` to `max`.
 - **Thinking levels** for Copilot's Claude models map to Copilot's `reasoning_effort` (`low`…`max`). Thinking off sends no effort. Models Copilot rejects an effort for, such as `claude-haiku-4.5`, have thinking disabled. Copilot does not return Claude's reasoning text, so no thinking block is shown.
@@ -32,7 +32,7 @@ Instead of logging in, you can set `UNDERCLASS_PROXY_KEY` and optionally `UNDERC
 
 ## Development
 
-With Node.js 22.19 or later (with native TypeScript stripping), run `npm ci` to install dependencies, `npm run typecheck` to check types, and `npm test` to verify model mappings against Pi's built-in catalog. No running proxy is needed for these checks.
+With Node.js 22.19 or later (with native TypeScript stripping), run `npm ci` to install dependencies, `npm run typecheck` to check types, and `npm test` to verify model mappings against Pi's built-in catalog and check the first prompt with a stale catalog. No running proxy is needed for these checks.
 
 ## Releasing
 
