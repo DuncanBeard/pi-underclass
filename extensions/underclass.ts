@@ -97,10 +97,12 @@ const RESPONSES_FAMILY = new Set<string>(["openai-responses", "openai-codex-resp
 function toModel(entry: CatalogEntry, url: string): Model<Api> {
 	const base = template(entry);
 	const isCodex = entry.owned_by === "underclass-codex";
+	// Copilot's `auto` session can pick a model Copilot serves only on Responses (mai-code-2-flash, checked live).
+	const isCopilotAuto = entry.owned_by === "underclass-copilot" && entry.id === "auto";
 	// underclass routes Codex traffic to the Responses-only ChatGPT backend. Copilot Claude models
 	// would use Anthropic Messages, which underclass does not serve for Copilot, so they fall back to
 	// Copilot's Chat Completions; so do older Copilot models Pi does not know.
-	const api = isCodex || (base && RESPONSES_FAMILY.has(base.api)) ? "openai-responses" : "openai-completions";
+	const api = isCodex || isCopilotAuto || (base && RESPONSES_FAMILY.has(base.api)) ? "openai-responses" : "openai-completions";
 	const sameFamily = base !== undefined && (api === "openai-responses" ? RESPONSES_FAMILY.has(base.api) : base.api === api);
 	// Reasoning parameters differ between APIs, so keep the template's thinking only on the same API.
 	// Copilot's Chat Completions accepts `reasoning_effort` low..max for Claude models whose Anthropic
