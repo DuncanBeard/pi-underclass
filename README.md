@@ -30,6 +30,10 @@ Instead of logging in, you can set `UNDERCLASS_PROXY_KEY` and optionally `UNDERC
 - underclass lists its default Codex catalog even with no Codex account in the pool; picking one of those models then fails with "no accounts".
 - Costs show as zero: usage is billed to the pooled subscriptions.
 
+## Development
+
+With Node.js 22.19 or later (with native TypeScript stripping), run `npm ci` to install dependencies, `npm run typecheck` to check types, and `npm test` to verify model mappings against Pi's built-in catalog. No running proxy is needed for these checks.
+
 ## Releasing
 
 The package is published to the public npm registry as `@duncanbeard/pi-underclass`. `publishConfig` in `package.json` pins the registry and public access, so these commands work even when your npm config points at a private feed.

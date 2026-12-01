@@ -103,7 +103,7 @@ const COPILOT_AUTO_THINKING_LEVEL_MAP = {
 	max: "max",
 } satisfies Model<Api>["thinkingLevelMap"];
 
-function toModel(entry: CatalogEntry, url: string): Model<Api> {
+export function toModel(entry: CatalogEntry, url: string): Model<Api> {
 	const base = template(entry);
 	const isCodex = entry.owned_by === "underclass-codex";
 	// Copilot's `auto` session can pick a model Copilot serves only on Responses (mai-code-2-flash, checked live).
