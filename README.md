@@ -21,7 +21,7 @@ Instead of logging in, you can set `UNDERCLASS_PROXY_KEY` and optionally `UNDERC
 
 - **Live model list** from underclass's `/v1/models`, refreshed at each session start. Claude Code models are skipped: underclass serves them only to the official Claude Code client.
 - **Per-model settings** (API, reasoning, image input, thinking levels) come from Pi's own GitHub Copilot or ChatGPT Codex entry for the same model ID, falling back to the base model for serving variants such as `gpt-5.6-sol-fast`. Context and output limits come from underclass.
-- **Responses API** for Codex, Copilot GPT models, and Copilot's `auto`; **Chat Completions** for Copilot's Claude and older GPT models.
+- **Responses API** for Codex, Copilot GPT models, and Copilot's `auto`; **Chat Completions** for Copilot's Claude and older GPT models. Copilot's `auto` offers thinking levels from `low` to `max`.
 - **Thinking levels** for Copilot's Claude models map to Copilot's `reasoning_effort` (`low`…`max`). Thinking off sends no effort. Models Copilot rejects an effort for, such as `claude-haiku-4.5`, have thinking disabled. Copilot does not return Claude's reasoning text, so no thinking block is shown.
 - **Session stickiness:** every request carries Pi's session ID as `prompt_cache_key`, which underclass uses to keep a session on one subscription.
 

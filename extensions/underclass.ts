@@ -93,6 +93,15 @@ function template(entry: CatalogEntry): Model<Api> | undefined {
 }
 
 const RESPONSES_FAMILY = new Set<string>(["openai-responses", "openai-codex-responses"]);
+// Copilot accepts these reasoning efforts on `auto` via Responses.
+const COPILOT_AUTO_THINKING_LEVEL_MAP = {
+	minimal: null,
+	low: "low",
+	medium: "medium",
+	high: "high",
+	xhigh: "xhigh",
+	max: "max",
+} satisfies Model<Api>["thinkingLevelMap"];
 
 function toModel(entry: CatalogEntry, url: string): Model<Api> {
 	const base = template(entry);
@@ -108,14 +117,16 @@ function toModel(entry: CatalogEntry, url: string): Model<Api> {
 	// Copilot's Chat Completions accepts `reasoning_effort` low..max for Claude models whose Anthropic
 	// entry has a thinking map (checked live), and rejects it for the rest (e.g. claude-haiku-4.5).
 	const claudeEffort = !sameFamily && base?.api === "anthropic-messages" && base.reasoning && base.thinkingLevelMap !== undefined;
-	const reasoning = sameFamily ? base.reasoning : claudeEffort || isCodex;
-	const thinkingLevelMap = sameFamily
-		? base.thinkingLevelMap
-		: claudeEffort
-			? // Drop the Anthropic `off: null`: with `off` unmapped, thinking off sends no `reasoning_effort`,
-				// which Copilot accepts, instead of being clamped up to `low`.
-				(({ off: _off, ...levels }) => ({ minimal: "low", ...levels }))(base.thinkingLevelMap ?? {})
-			: undefined;
+	const reasoning = isCopilotAuto || (sameFamily ? base.reasoning : claudeEffort || isCodex);
+	const thinkingLevelMap = isCopilotAuto
+		? COPILOT_AUTO_THINKING_LEVEL_MAP
+		: sameFamily
+			? base.thinkingLevelMap
+			: claudeEffort
+				? // Drop the Anthropic `off: null`: with `off` unmapped, thinking off sends no `reasoning_effort`,
+					// which Copilot accepts, instead of being clamped up to `low`.
+					(({ off: _off, ...levels }) => ({ minimal: "low", ...levels }))(base.thinkingLevelMap ?? {})
+				: undefined;
 	const compat =
 		api === "openai-completions"
 			? {
