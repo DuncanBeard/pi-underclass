@@ -209,6 +209,8 @@ export default function (pi: ExtensionAPI) {
 						const url = normalizeUrl(credential?.env?.UNDERCLASS_URL ?? (await ctx.env("UNDERCLASS_URL")));
 						return {
 							auth: { apiKey: key, baseUrl: `${url}/v1` },
+							// Pi passes only the key and this env to fetchModels, so the URL must travel here.
+							env: { UNDERCLASS_URL: url },
 							source: credential?.key ? "stored proxy key" : "UNDERCLASS_PROXY_KEY",
 						};
 					},
