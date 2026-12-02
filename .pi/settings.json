@@ -1,0 +1,6 @@
+{
+  "packages": [
+    "npm:pi-herdr-agents",
+    "npm:pi-herdr-pstack"
+  ]
+}
