@@ -32,7 +32,7 @@ Instead of logging in, you can set `UNDERCLASS_PROXY_KEY` and optionally `UNDERC
 
 ## Development
 
-With Node.js 22.19 or later (with native TypeScript stripping), run `npm ci` to install dependencies, `npm run typecheck` to check types, and `npm test` to verify model mappings against Pi's built-in catalog and check the first prompt with a stale catalog. No running proxy is needed for these checks.
+With Node.js 22.19 or later (with native TypeScript stripping), run `npm ci` to install dependencies, `npm run typecheck` to check types, and `npm test` to verify model mappings against Pi's built-in catalog. `npm test` also runs Pi against a stub proxy with a stale catalog, once per way to set the proxy URL (`/login underclass` and `UNDERCLASS_URL`), and checks that the first prompt uses models refreshed from that URL. No running proxy is needed for these checks.
 
 ## Releasing
 
